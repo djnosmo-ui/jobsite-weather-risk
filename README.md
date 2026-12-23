@@ -58,3 +58,7 @@ Weather data from [Open-Meteo](https://open-meteo.com/), a free weather API that
 ## Disclaimer
 
 A learning project, not a safety tool. Always follow your site's own weather procedures and equipment limits.
+
+## License
+
+[MIT](LICENSE)
