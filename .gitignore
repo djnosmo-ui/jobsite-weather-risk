@@ -1,2 +1,5 @@
 # Your own jobsite settings, created by the guided setup
 config.json
+
+# Built by the release process
+dist/
