@@ -128,6 +128,17 @@ if __name__ == "__main__":
         else:
             settings = json.loads(CONFIG_FILE.read_text())
         print_forecast(settings)
+    except urllib.error.HTTPError as error:
+        # We reached the service, but it answered with an error.
+        print()
+        if error.code == 429:
+            print("The weather service has had too many requests from your internet")
+            print("connection. Wait a while and try again. If it hit the daily limit,")
+            print("try again tomorrow.")
+        else:
+            print(f"The weather service returned an error: {error.code} {error.reason}")
+            print("Try again in a few minutes.")
+        sys.exit(1)
     except urllib.error.URLError as error:
         print()
         if isinstance(error.reason, ssl.SSLCertVerificationError):
