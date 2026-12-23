@@ -6,6 +6,8 @@ I'm building this one step at a time to learn APIs, Python and AI agents, and sh
 
 **Two ways to use it:** [copy the prompt](#use-it-as-a-prompt-no-install) into the AI app you already use, or [run the Python script](#try-it). Both start by asking you a few questions to get set up.
 
+**Works with any agent:** built to work with any AI agent. Built and tested on Claude. The prompt version is new and hasn't been tested on any agent yet. The Python script runs on its own, with no agent needed.
+
 ## Why it matters
 
 Wind can stop crane lifts and steel work, and rain can push back a concrete pour or roofing. The forecast is free and public, so a small script can spot those days early enough to plan around them.
