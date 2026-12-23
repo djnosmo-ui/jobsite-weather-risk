@@ -29,14 +29,12 @@ def call_api(endpoint, params):
 
 
 def parse_coordinates(text):
-    """Turn "41.88, -87.63" into two numbers, or None if it isn't coordinates."""
+    """Turn "41.88, -87.63" into two numbers, or None if it isn't two numbers."""
     try:
         latitude, longitude = [float(part) for part in text.split(",")]
     except ValueError:
         return None
-    if -90 <= latitude <= 90 and -180 <= longitude <= 180:
-        return latitude, longitude
-    return None
+    return latitude, longitude
 
 
 def ask_location():
@@ -48,7 +46,12 @@ def ask_location():
 
         coordinates = parse_coordinates(answer)
         if coordinates:
-            return coordinates
+            latitude, longitude = coordinates
+            if -90 <= latitude <= 90 and -180 <= longitude <= 180:
+                return coordinates
+            print("   Those coordinates aren't valid. Latitude goes from -90 to 90 and")
+            print("   longitude from -180 to 180, like 41.88, -87.63")
+            continue
 
         # Not coordinates, so look it up as a city. The search wants
         # just the city name, so drop anything after a comma.
