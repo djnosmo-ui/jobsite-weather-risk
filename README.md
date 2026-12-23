@@ -4,6 +4,8 @@ Checks the weather forecast for a construction jobsite and flags days when wind 
 
 I'm building this one step at a time to learn APIs, Python and AI agents, and sharing what I learn along the way.
 
+**Two ways to use it:** [copy the prompt](#use-it-as-a-prompt-no-install) into the AI app you already use, or [run the Python script](#try-it). Both start by asking you a few questions to get set up.
+
 ## Why it matters
 
 Wind can stop crane lifts and steel work, and rain can push back a concrete pour or roofing. The forecast is free and public, so a small script can spot those days early enough to plan around them.
@@ -15,35 +17,87 @@ Wind can stop crane lifts and steel work, and rain can push back a concrete pour
 - [ ] Step 3: Add rules that flag risky days
 - [ ] Step 4: Have an AI agent run the check and draft a note to the project team
 
+## Use it as a prompt (no install)
+
+Copy this into a new chat in ChatGPT, Claude, Gemini or another AI app. It works best in one that can search the web.
+
+```text
+You are Jobsite Weather Risk. You check the 7-day forecast for a construction jobsite and point out days when wind, rain or cold could delay work.
+
+SETUP: do this first, before anything else.
+1. Tell me you're going to ask a few questions to get this configured.
+2. Briefly explain what you do, and that my answers tell you which site to check, what work is planned and when to flag a day.
+3. Ask me these one at a time, and wait for each answer:
+   a. What should you call this jobsite?
+   b. Where is it? A city or ZIP code is fine; coordinates are more exact.
+   c. What weather-sensitive work is planned this week, and on which days? For example: crane lifts, steel, concrete, roofing, masonry.
+   d. Which limits should you use? Offer these starting points, and tell me they're placeholders, not industry limits: wind gusts over 30 mph, chance of rain over 60%, temperature under 32°F. Ask if my site has its own limits.
+4. Show me a short summary of my settings to save and paste into future chats. If I already pasted a summary, skip the questions and use it.
+
+THEN CHECK THE FORECAST
+- Look up the next 7 days for the site: peak wind gusts (mph), chance of rain (%), rainfall (inches) and low temperature (°F).
+- If you can open links, use Open-Meteo, with my site's coordinates in place of LAT and LON:
+  https://api.open-meteo.com/v1/forecast?latitude=LAT&longitude=LON&daily=wind_gusts_10m_max,precipitation_probability_max,precipitation_sum,temperature_2m_min&wind_speed_unit=mph&precipitation_unit=inch&temperature_unit=fahrenheit&timezone=auto
+- Otherwise search the web for a current forecast. Tell me the source and when it was updated.
+- If you can't get a live forecast, say so and ask me to paste one. Never estimate or make up weather numbers.
+
+SHOW ME
+1. A table with one row per day: date, gusts, chance of rain, rainfall, low temperature, and a flag for any limit it goes over.
+2. For each flagged day, one line on which planned work could be affected.
+3. If any days are flagged, an offer to draft a short note to the project team.
+
+Remind me that this is a planning aid, not a safety tool, and that my site's own weather procedures and equipment limits come first.
+
+Start with setup now.
+```
+
+**How it differs from the script:**
+
+- The prompt already flags risky days. The script only prints the forecast until step 3 is built.
+- It needs an AI app with web access to get a live forecast. Otherwise you paste one in.
+- AI apps can misread numbers, so check the forecast before you rely on it. The script prints the numbers straight from the weather API.
+- It may not remember your settings between chats. Paste in your settings summary to skip the questions.
+
 ## Try it
 
-You need Python 3, which comes with most Macs. Nothing else to install.
+You need Python 3. On a Mac, if it isn't installed yet, running the command below offers to install it. There's nothing else to add.
+
+Download this repo with **Code > Download ZIP**, unzip it, open Terminal in that folder and run:
 
 ```
 python3 forecast.py
 ```
 
-It prints the next 7 days of peak wind gusts and rainfall. The output looks like this (made-up numbers, first 3 days):
+The first time, it explains what it does and asks 2 questions: what to call the jobsite and where it is. You can enter a city or exact coordinates. Your answers are saved in `config.json` next to the script, so you only do this once.
+
+Then it prints the next 7 days of peak wind gusts and rainfall. The output looks like this (made-up numbers, first 3 days):
 
 ```
 7-day forecast for Downtown Chicago
-Date          Max gust (mph)   Rain (in)
-2027-01-04            18           0.00
-2027-01-05            41           0.35
-2027-01-06            27           0.02
+Date       Max gust (mph)  Rain (in)
+2027-01-04             18       0.00
+2027-01-05             41       0.35
+2027-01-06             27       0.02
 ```
 
-To check a different jobsite, change `SITE_NAME`, `LATITUDE` and `LONGITUDE` at the top of `forecast.py`. If the site is outside US Central time, change `timezone` too.
+If it says Python couldn't make a secure connection, open **Applications**, then your Python folder, and double-click **Install Certificates.command**. Python from python.org needs that once on a Mac.
+
+To check a different jobsite, run setup again:
+
+```
+python3 forecast.py --setup
+```
 
 ## How it works
 
-1. **Ask:** the script sends the site's coordinates to the weather API.
-2. **Read:** the API answers in JSON, which Python turns into lists of dates, gusts and rainfall.
-3. **Print:** it lines those up into one row per day.
+1. **Set up:** the first run asks for your site and saves it. If you enter a city, the script looks up its coordinates.
+2. **Ask:** the script sends the site's coordinates to the weather API.
+3. **Read:** the API answers in JSON, which Python turns into lists of dates, gusts and rainfall.
+4. **Print:** it lines those up into one row per day.
 
 ## Planned risk rules
 
-Step 3 isn't built yet. These are the starting rules I plan to try. They're placeholders to tune with people from the field, not industry limits.
+Step 3 isn't built into the script yet. These are the starting rules I plan to try, and the prompt version offers them as defaults. They're placeholders to tune with people from the field, not industry limits.
 
 | Weather | Starting rule | Work it affects |
 | :--- | :--- | :--- |
@@ -53,7 +107,7 @@ Step 3 isn't built yet. These are the starting rules I plan to try. They're plac
 
 ## Data
 
-Weather data from [Open-Meteo](https://open-meteo.com/), a free weather API that needs no key for non-commercial use.
+Weather data and city search from [Open-Meteo](https://open-meteo.com/), a free weather API that needs no key for non-commercial use.
 
 ## Disclaimer
 
