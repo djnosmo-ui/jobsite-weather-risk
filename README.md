@@ -6,7 +6,7 @@ I'm building this one step at a time to learn APIs, Python and AI agents, and sh
 
 **Two ways to use it:** [copy the prompt](#use-it-as-a-prompt-no-install) into the AI app you already use, or [run the Python script](#try-it). Both start by asking you a few questions to get set up.
 
-**Works with any agent:** built to work with any AI agent. Built with Claude. The prompt version is new and hasn't been tested on any agent yet. The Python script runs on its own, with no agent needed.
+**Works with any agent:** built to work with any AI agent. Built with Claude. The prompt version was tried in Gemini in December 2026: setup worked, but Gemini couldn't open the weather link. It asked for the forecast to be pasted in and didn't make up numbers. The steps for getting the forecast have been improved since then and haven't been retested. The Python script runs on its own, with no agent needed.
 
 ## Why it matters
 
@@ -38,10 +38,14 @@ SETUP: do this first, before anything else.
 
 THEN CHECK THE FORECAST
 - Look up the next 7 days for the site: peak wind gusts (mph), chance of rain (%), rainfall (inches) and low temperature (°F).
-- If you can open links, use Open-Meteo, with my site's coordinates in place of LAT and LON:
+Try these in order until one works:
+1. If you can open links, use Open-Meteo, with my site's coordinates in place of LAT and LON:
   https://api.open-meteo.com/v1/forecast?latitude=LAT&longitude=LON&daily=wind_gusts_10m_max,precipitation_probability_max,precipitation_sum,temperature_2m_min&wind_speed_unit=mph&precipitation_unit=inch&temperature_unit=fahrenheit&timezone=auto
-- Otherwise search the web for a current forecast. Tell me the source and when it was updated.
-- If you can't get a live forecast, say so and ask me to paste one. Never estimate or make up weather numbers.
+2. Use your built-in weather tool if you have one, or search the web for the 7-day forecast. Search by the name of the nearest city or town, such as "Chicago 7-day forecast wind gusts", because weather sites don't list coordinates.
+3. If neither works, give me the Open-Meteo link above with my coordinates filled in, as one link I can click. Tell me to open it, copy everything on the page and paste it here. Then read the numbers from what I paste.
+- Always tell me the source, and when it was updated if you can see that.
+- If a source leaves something out, write "not available" for it and tell me that limit wasn't checked. If it gives wind speed but not gusts, label it as wind speed.
+- Never estimate or make up weather numbers.
 
 SHOW ME
 1. A table with one row per day: date, gusts, chance of rain, rainfall, low temperature, and a flag for any limit it goes over.

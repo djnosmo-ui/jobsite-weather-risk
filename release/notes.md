@@ -12,7 +12,7 @@ Click the copy button in the corner of the box, paste it into a new chat in Chat
 {{PROMPT}}
 ```
 
-The prompt is new and hasn't been tested on any agent yet. AI apps can misread numbers, so check the forecast before you rely on it.
+The prompt was tried in Gemini in December 2026: setup worked, but Gemini couldn't open the weather link, so it asked for the forecast to be pasted in. The steps for getting the forecast have been improved since then and haven't been retested. If your AI app can't get the forecast, it gives you a link to open, copy and paste. AI apps can misread numbers, so check the forecast before you rely on it.
 
 ### Or Run the Python Script
 
