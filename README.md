@@ -8,6 +8,12 @@ I'm building this one step at a time to learn APIs, Python and AI agents, and sh
 
 **Works with any agent:** built to work with any AI agent. Built with Claude. **Tested in ChatGPT, Claude and Gemini** in December 2026. With the Open-Meteo forecast, all three got every day's numbers and flags right in a 7-day test. Some AI apps can't open the weather link, and other sources may leave out wind gusts, which matter most for cranes. When that happens, the prompt has your AI app give you a link to open, copy and paste. The Python script runs on its own, with no agent needed.
 
+## Example results
+
+This is the forecast table from the ChatGPT test on December 23, 2026, redrawn as an image. The colored cells are over the test limits.
+
+![Seven-day weather risk table for a Chicago test site, December 23 to 29, 2026. Wind is flagged December 23 to 26, with gusts up to 42.1 mph. Rain is flagged December 23. Cold is flagged December 23, 24, 25 and 27. December 28 and 29 have no flags. The December 26 crane lifts are flagged for 41.8 mph gusts.](weather-table.png)
+
 ## Why it matters
 
 Wind can stop crane lifts and steel work, and rain can push back a concrete pour or roofing. The forecast is free and public, so a small script can spot those days early enough to plan around them.
