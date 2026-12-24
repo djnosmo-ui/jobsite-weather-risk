@@ -6,7 +6,7 @@ I'm building this one step at a time to learn APIs, Python and AI agents, and sh
 
 **Two ways to use it:** [copy the prompt](#use-it-as-a-prompt-no-install) into the AI app you already use, or [run the Python script](#try-it). Both start by asking you a few questions to get set up.
 
-**Works with any agent:** built to work with any AI agent. Built with Claude. The prompt version was tried in Gemini in December 2026. Setup worked, and it got a live forecast from Google Weather, which gives wind speed but not gusts. The prompt now has the AI app ask you to paste in the gusts when they're missing. That last step hasn't been tested yet. The Python script runs on its own, with no agent needed.
+**Works with any agent:** built to work with any AI agent. Built with Claude. The prompt version was tried in Gemini in December 2026. Setup worked, and it got a live forecast from Google Weather, which gives wind speed but not gusts. With Open-Meteo's forecast pasted in, it flagged all seven days correctly. The rule that makes it ask for missing gusts was added after that test. The Python script runs on its own, with no agent needed.
 
 ## Why it matters
 

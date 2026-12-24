@@ -12,7 +12,7 @@ Click the copy button in the corner of the box, paste it into a new chat in Chat
 {{PROMPT}}
 ```
 
-The prompt was tried in Gemini in December 2026. Setup worked, and it got a live forecast from Google Weather, which gives wind speed but not gusts. Gusts matter most for cranes, so if your AI app can't get them, the prompt has it give you a link to open, copy and paste. That last step hasn't been tested yet. AI apps can misread numbers, so check the forecast before you rely on it.
+The prompt was tried in Gemini in December 2026. Setup worked, and it got a live forecast from Google Weather, which gives wind speed but not gusts. Gusts matter most for cranes, so if your AI app can't get them, the prompt has it give you a link to open, copy and paste. With that forecast pasted in, Gemini flagged all seven days correctly. The rule that makes it ask for missing gusts was added after that test. AI apps can misread numbers, so check the forecast before you rely on it.
 
 ### Or Run the Python Script
 
