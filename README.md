@@ -6,7 +6,7 @@ I'm building this one step at a time to learn APIs, Python and AI agents, and sh
 
 **Two ways to use it:** [copy the prompt](#use-it-as-a-prompt-no-install) into the AI app you already use, or [run the Python script](#try-it). Both start by asking you a few questions to get set up.
 
-**Works with any agent:** built to work with any AI agent. Built with Claude. The prompt version was tried in Gemini in December 2026: setup worked, but Gemini couldn't open the weather link. It asked for the forecast to be pasted in and didn't make up numbers. The steps for getting the forecast have been improved since then and haven't been retested. The Python script runs on its own, with no agent needed.
+**Works with any agent:** built to work with any AI agent. Built with Claude. The prompt version was tried in Gemini in December 2026. Setup worked, and it got a live forecast from Google Weather, which gives wind speed but not gusts. The prompt now has the AI app ask you to paste in the gusts when they're missing. That last step hasn't been tested yet. The Python script runs on its own, with no agent needed.
 
 ## Why it matters
 
@@ -45,6 +45,7 @@ Try these in order until one works:
 3. If neither works, give me the Open-Meteo link above with my coordinates filled in, as one link I can click. Tell me to open it, copy everything on the page and paste it here. Then read the numbers from what I paste.
 - Always tell me the source, and when it was updated if you can see that.
 - If a source leaves something out, write "not available" for it and tell me that limit wasn't checked. If it gives wind speed but not gusts, label it as wind speed.
+- Gusts can be more than double the wind speed. If you couldn't get gusts, write "Gusts not checked" in the flag column for every day, and never say a day looks clear for cranes, steel, roofing or other wind-sensitive work. Then give me the link from step 3, so I can paste in the gusts and you can finish the table.
 - Never estimate or make up weather numbers.
 
 SHOW ME

@@ -12,7 +12,7 @@ Click the copy button in the corner of the box, paste it into a new chat in Chat
 {{PROMPT}}
 ```
 
-The prompt was tried in Gemini in December 2026: setup worked, but Gemini couldn't open the weather link, so it asked for the forecast to be pasted in. The steps for getting the forecast have been improved since then and haven't been retested. If your AI app can't get the forecast, it gives you a link to open, copy and paste. AI apps can misread numbers, so check the forecast before you rely on it.
+The prompt was tried in Gemini in December 2026. Setup worked, and it got a live forecast from Google Weather, which gives wind speed but not gusts. Gusts matter most for cranes, so if your AI app can't get them, the prompt has it give you a link to open, copy and paste. That last step hasn't been tested yet. AI apps can misread numbers, so check the forecast before you rely on it.
 
 ### Or Run the Python Script
 
