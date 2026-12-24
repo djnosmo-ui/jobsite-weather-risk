@@ -6,7 +6,7 @@ I'm building this one step at a time to learn APIs, Python and AI agents, and sh
 
 **Two ways to use it:** [copy the prompt](#use-it-as-a-prompt-no-install) into the AI app you already use, or [run the Python script](#try-it). Both start by asking you a few questions to get set up.
 
-**Works with any agent:** built to work with any AI agent. Built with Claude. The prompt version was tried in Gemini in December 2026. Setup worked, and it got a live forecast from Google Weather, which gives wind speed but not gusts. With Open-Meteo's forecast pasted in, it flagged all seven days correctly. The rule that makes it ask for missing gusts was added after that test and worked in Claude, along with setup, the live forecast and the flags. The Python script runs on its own, with no agent needed.
+**Works with any agent:** built to work with any AI agent. Built with Claude. **Tested in ChatGPT, Claude and Gemini** in December 2026. With the Open-Meteo forecast, all three got every day's numbers and flags right in a 7-day test. Some AI apps can't open the weather link, and other sources may leave out wind gusts, which matter most for cranes. When that happens, the prompt has your AI app give you a link to open, copy and paste. The Python script runs on its own, with no agent needed.
 
 ## Why it matters
 
